@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - SRC Builds & Designer Interior Works</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-gray-800">SRC Designs</a>
+                </div>
+                <div class="hidden md:flex space-x-4 items-center">
+                    <a href="index.html" class="hover:text-indigo-600">Home</a>
+                    <a href="about.html" class="hover:text-indigo-600">About</a>
+                    <a href="services.html" class="hover:text-indigo-600">Services</a>
+                    <a href="portfolio.html" class="hover:text-indigo-600">Portfolio</a>
+                    <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-12 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-3xl font-bold mb-4">Get In Touch</h1>
+            <p class="text-gray-600 mb-8">We’d love to hear about your project. Fill out the form below and we’ll get back to you shortly.</p>
+            <form action="mailto:youremail@example.com" method="POST" enctype="text/plain" class="space-y-6 text-left">
+                <div>
+                    <label class="block text-sm font-medium mb-1" for="name">Name</label>
+                    <input type="text" id="name" name="name" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1" for="email">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1" for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center">
+            <p>&copy; 2026 SRC Builds & Designer Interior Works. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
