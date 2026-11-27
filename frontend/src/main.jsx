@@ -5,7 +5,7 @@ import founderPhoto from "../assets/founder.jpg.jpeg";
 import cofounderPhoto from "../assets/cofounder.jpg.jpeg";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronLeft,
-  ChevronRight, Clock3, Facebook, ImagePlus, Instagram, Layers3, LockKeyhole, Menu, MessageCircle,
+  ChevronRight, Clock3, ImagePlus, Instagram, LockKeyhole, Menu, MessageCircle,
   MoveUpRight, Play, Plus, ShieldCheck, Sparkles, Trash2, Upload, X,
 } from "lucide-react";
 import "./styles.css";
@@ -245,7 +245,7 @@ function Contact() {
 
 function Footer() {
   return <footer className="site-footer"><div className="footer-main">
-    <div className="footer-brand"><Wordmark light /><p>Thoughtful construction and interior design, made personal.</p><div className="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a><a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={16} /></a><a href="https://www.pinterest.com/" target="_blank" rel="noreferrer" aria-label="Pinterest"><Layers3 size={16} /></a></div></div>
+    <div className="footer-brand"><Wordmark light /><p>Thoughtful construction and interior design, made personal.</p><div className="social-links"><a href="https://www.instagram.com/srcbuilddesigners/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a></div></div>
     <div className="footer-nav"><span>Explore</span><a href="#about">About us</a><a href="#team">Our people</a><a href="#gallery">Gallery</a></div>
     <div className="footer-nav"><span>Start something</span><a href="#contact">Request a quote <ArrowUpRight size={13} /></a><a href="#contact">Talk about your project <ArrowUpRight size={13} /></a><a href={whatsappLink("Hello SRC Builds & Design")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} /></a></div>
     <div className="footer-signoff"><span>Spaces shaped around you.</span><a href="#home" aria-label="Back to top"><MoveUpRight size={20} /></a></div>

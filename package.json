@@ -6,12 +6,12 @@
   "scripts": {
     "dev": "concurrently -k \"npm:server:dev\" \"npm:client:dev\"",
     "frontend": "vite",
-    "backend": "node --watch server/index.js",
+    "backend": "node --watch backend/index.js",
     "client:dev": "vite",
-    "server:dev": "node --watch server/index.js",
+    "server:dev": "node --watch backend/index.js",
     "build": "vite build",
-    "start": "node server/index.js",
-    "admin:promote": "node scripts/set-admin-role.js"
+    "start": "node backend/index.js",
+    "admin:promote": "node backend/set-admin-role.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

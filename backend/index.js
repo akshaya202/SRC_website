@@ -10,7 +10,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { adminSupabase, supabase } from "../backend/supabase.js";
+import { adminSupabase, supabase } from "./supabase.js";
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
@@ -286,7 +286,7 @@ app.get("/api/health", async (_req, res, next) => {
       return res.status(503).json({
         status: "error",
         database: "schema-not-ready",
-        message: "Run supabase/schema.sql in the Supabase SQL Editor.",
+        message: "Run backend/schema.sql in the Supabase SQL Editor.",
         schemaIssues,
       });
     }
@@ -725,17 +725,17 @@ app.use((error, _req, res, _next) => {
   console.error(error);
   if (error?.code === "42501") {
     return res.status(503).json({
-      message: "Supabase denied this operation because of Row Level Security. Apply supabase/schema.sql in the Supabase SQL Editor.",
+      message: "Supabase denied this operation because of Row Level Security. Apply backend/schema.sql in the Supabase SQL Editor.",
     });
   }
   if (["PGRST205", "PGRST204", "42P01", "42703"].includes(error?.code)) {
     return res.status(503).json({
-      message: "The Supabase app tables are missing. Run supabase/schema.sql in the Supabase SQL Editor.",
+      message: "The Supabase app tables are missing. Run backend/schema.sql in the Supabase SQL Editor.",
     });
   }
   if (error?.statusCode === "404" && error?.message?.includes("Bucket not found")) {
     return res.status(503).json({
-      message: "Supabase gallery storage is not configured. Run the latest supabase/schema.sql in the SQL Editor.",
+      message: "Supabase gallery storage is not configured. Run the latest backend/schema.sql in the SQL Editor.",
     });
   }
   res.status(500).json({ message: "Something went wrong. Please try again shortly." });
