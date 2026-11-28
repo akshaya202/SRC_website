@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://src-website.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://src-website.onrender.com/uploads/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }

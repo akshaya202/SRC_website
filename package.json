@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"npm:server:dev\" \"npm:client:dev\"",
-    "frontend": "vite",
+    "frontend": "vite --config frontend/vite.config.js frontend",
     "backend": "node --watch backend/index.js",
-    "client:dev": "vite",
+    "client:dev": "vite --config frontend/vite.config.js frontend",
     "server:dev": "node --watch backend/index.js",
-    "build": "vite build",
+    "build": "vite build --config frontend/vite.config.js frontend --outDir ../dist --emptyOutDir",
     "start": "node backend/index.js",
     "admin:promote": "node backend/set-admin-role.js"
   },
