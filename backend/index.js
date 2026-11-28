@@ -379,10 +379,19 @@ app.post("/api/admin/login", adminLoginLimiter, async (req, res, next) => {
   }
 
   try {
-    const passwordMatches = await bcrypt.compare(password, passwordHash);
-    if (email.trim().toLowerCase() !== configuredEmail || !passwordMatches) {
-      return res.status(401).json({ message: "Invalid email or password." });
-    }
+    const submittedEmail = email.trim().toLowerCase();
+const passwordMatches = await bcrypt.compare(password, passwordHash);
+
+console.log("Admin login diagnostic:", {
+  emailMatches: submittedEmail === configuredEmail,
+  passwordMatches,
+  hashLength: passwordHash.length,
+  hashPrefix: passwordHash.slice(0, 7),
+});
+
+if (submittedEmail !== configuredEmail || !passwordMatches) {
+  return res.status(401).json({ message: "Invalid email or password." });
+}
     const token = jwt.sign({}, jwtSecret, {
       algorithm: "HS256",
       subject: "admin",
