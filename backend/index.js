@@ -23,7 +23,7 @@ const adminSessionDuration = 8 * 60 * 60 * 1000;
 const adminCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
   maxAge: adminSessionDuration,
 };
@@ -213,6 +213,7 @@ app.use(helmet());
 app.use(
   cors({
     origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+    credentials: true,
     methods: ["GET", "POST", "PATCH", "DELETE"],
   }),
 );
@@ -704,13 +705,6 @@ app.delete("/api/admin/projects/:id", requireAdmin, async (req, res, next) => {
 });
 
 app.use("/uploads", express.static(uploadDirectory, { dotfiles: "deny", index: false }));
-app.use(express.static(path.join(appRoot, "dist")));
-app.get("*", (req, res, next) => {
-  if (req.path.startsWith("/api/")) return next();
-  res.sendFile(path.join(appRoot, "dist", "index.html"), (error) => {
-    if (error) next(error);
-  });
-});
 
 app.use((error, _req, res, _next) => {
   if (error instanceof multer.MulterError) {

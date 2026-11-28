@@ -38,23 +38,34 @@ const fallbackGalleryItems = galleryImages.map(([photo, title]) => ({
 }));
 const categories = ["All", "Residential", "Commercial", "Interiors", "Renovation"];
 
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 async function api(url, options = {}) {
-  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
+  const isFormData =
+    typeof FormData !== "undefined" && options.body instanceof FormData;
+
   const headers = {
-    ...(options.body && !isFormData ? { "Content-Type": "application/json" } : {}),
+    ...(options.body && !isFormData
+      ? { "Content-Type": "application/json" }
+      : {}),
     ...options.headers,
   };
-  const response = await fetch(url, {
+
+  const response = await fetch(`${API_URL}${url}`, {
     ...options,
     headers,
-    credentials: "same-origin",
+    credentials: "include",
   });
+
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    const error = new Error(body.message || "Something went wrong. Please try again.");
+    const error = new Error(
+      body.message || "Something went wrong. Please try again."
+    );
     error.status = response.status;
     throw error;
   }
+
   return response.status === 204 ? null : response.json();
 }
 
